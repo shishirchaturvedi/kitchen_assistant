@@ -1,0 +1,14 @@
+#!/bin/bash
+# Start Kitchen Assistant with Claude API
+#
+# SETUP: Copy this file to start_app.sh and add your API key
+#   cp start_app.sh.template start_app.sh
+#   Then edit start_app.sh and add your ANTHROPIC_API_KEY
+
+cd /Users/shishirchaturvedi/Documents/workspaces/kitchen_assistant
+
+# Set Claude API key (REPLACE WITH YOUR KEY)
+export ANTHROPIC_API_KEY="your-api-key-here"
+
+# Start the app using venv python directly
+.venv/bin/python app.py

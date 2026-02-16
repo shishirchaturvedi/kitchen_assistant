@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Kitchen Assistant</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="admin-view">
+    <div class="container">
+        <header class="admin-header">
+            <h1>Admin Panel</h1>
+            <button onclick="returnToCamera()" class="btn-secondary">Back to Camera</button>
+        </header>
+
+        <nav class="admin-tabs">
+            <button class="tab-button active" onclick="showTab('pending')">Pending Approvals</button>
+            <button class="tab-button" onclick="showTab('tasks')">Manage Tasks</button>
+            <button class="tab-button" onclick="showTab('users')">Manage Users</button>
+        </nav>
+
+        <div class="admin-content">
+            <!-- Pending Approvals Tab -->
+            <section id="tab-pending" class="tab-content active">
+                <h2>Pending Task Approvals</h2>
+                <div id="pending-approvals">
+                    <p class="loading">Loading...</p>
+                </div>
+            </section>
+
+            <!-- Manage Tasks Tab -->
+            <section id="tab-tasks" class="tab-content">
+                <div class="section-header">
+                    <h2>All Tasks</h2>
+                    <button onclick="showCreateTaskForm()" class="btn-primary">+ Create New Task</button>
+                </div>
+
+                <div id="create-task-form" class="form-container hidden">
+                    <h3>Create New Task</h3>
+                    <form id="task-form">
+                        <div class="form-group">
+                            <label for="task-title">Title *</label>
+                            <input type="text" id="task-title" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-description">Description</label>
+                            <textarea id="task-description" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="task-type">Type *</label>
+                                <select id="task-type" required>
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="scheduled">Scheduled (Time-based)</option>
+                                    <option value="one_time">One-time</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="task-points">Points *</label>
+                                <input type="number" id="task-points" value="10" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-schedule">Schedule Time (HH:MM)</label>
+                            <input type="time" id="task-schedule">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-assigned">Assign To</label>
+                            <select id="task-assigned">
+                                <option value="">All Users</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="task-requires-approval">
+                                Requires Parent Approval
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Create Task</button>
+                            <button type="button" onclick="hideCreateTaskForm()" class="btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="tasks-list-admin">
+                    <p class="loading">Loading...</p>
+                </div>
+            </section>
+
+            <!-- Manage Users Tab -->
+            <section id="tab-users" class="tab-content">
+                <div class="section-header">
+                    <h2>Family Members</h2>
+                    <button onclick="showRegistrationModal()" class="btn-primary">+ Register New User</button>
+                </div>
+
+                <div id="users-list">
+                    <p class="loading">Loading...</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registration-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Register New Family Member</h2>
+                <button onclick="closeRegistrationModal()" class="btn-close">&times;</button>
+            </div>
+
+            <div id="registration-form" class="modal-body">
+                <div class="form-group">
+                    <label for="register-name">Name (for recognition) *</label>
+                    <input type="text" id="register-name" placeholder="e.g., Alex" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-display">Display Name (optional)</label>
+                    <input type="text" id="register-display" placeholder="e.g., Alex Smith">
+                </div>
+
+                <div class="form-actions">
+                    <button onclick="startRegistration()" class="btn-primary">Start Face Capture</button>
+                    <button onclick="closeRegistrationModal()" class="btn-secondary">Cancel</button>
+                </div>
+            </div>
+
+            <div id="registration-capture" class="modal-body hidden">
+                <div class="camera-preview">
+                    <video id="registration-video" autoplay playsinline></video>
+                    <canvas id="registration-canvas" style="display: none;"></canvas>
+
+                    <div id="capture-overlay">
+                        <div class="capture-frame"></div>
+                        <div id="capture-message">Position your face in the frame</div>
+                        <div id="capture-progress-container">
+                            <div id="capture-progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="capture-status">
+                    <p id="capture-status-text">Initializing camera...</p>
+                    <p id="samples-count">Samples: 0</p>
+                </div>
+
+                <div class="form-actions">
+                    <button onclick="cancelRegistration()" class="btn-danger">Cancel Registration</button>
+                </div>
+            </div>
+
+            <div id="registration-complete" class="modal-body hidden">
+                <div class="success-message">
+                    <h3>✅ Registration Complete!</h3>
+                    <p id="completion-message"></p>
+                </div>
+
+                <div class="form-actions">
+                    <button onclick="closeRegistrationModal()" class="btn-primary">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

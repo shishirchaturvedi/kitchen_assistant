@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - {{ user.display_name }}</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="dashboard-view">
+    <div class="container">
+        <header class="dashboard-header">
+            <div class="user-info">
+                <div class="user-avatar">
+                    {% if user.avatar_url %}
+                    <img src="{{ user.avatar_url }}" alt="{{ user.display_name }}">
+                    {% else %}
+                    <div class="avatar-placeholder">{{ user.display_name[0] }}</div>
+                    {% endif %}
+                </div>
+                <div class="user-details">
+                    <h1>{{ user.display_name }}</h1>
+                    <div class="user-stats">
+                        <span class="stat">
+                            <strong id="total-points">{{ user.total_points }}</strong> points
+                        </span>
+                        <span class="stat">
+                            Rank <strong id="user-rank">#-</strong>
+                        </span>
+                        <span class="stat">
+                            <strong id="streak-days">0</strong> day streak
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <button onclick="returnToCamera()" class="btn-secondary">Back to Camera</button>
+        </header>
+
+        <div class="dashboard-content">
+            <section class="tasks-section">
+                <h2>Today's Tasks</h2>
+                <div id="progress-summary" class="progress-summary">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <p id="progress-text">Loading...</p>
+                </div>
+
+                <div id="tasks-list" class="tasks-list">
+                    <p class="loading">Loading tasks...</p>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <section class="leaderboard-mini">
+                    <h3>This Week's Rankings</h3>
+                    <div id="mini-leaderboard">
+                        <p class="loading">Loading...</p>
+                    </div>
+                    <a href="/leaderboard" class="link-button">View Full Leaderboard</a>
+                </section>
+
+                <section class="points-breakdown">
+                    <h3>Points This Week</h3>
+                    <div id="points-breakdown">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        const userId = {{ user.id }};
+    </script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

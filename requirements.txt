@@ -1,0 +1,23 @@
+# Core dependencies
+opencv-python
+numpy
+requests
+
+# Face recognition
+insightface
+onnxruntime
+
+# Web framework
+flask
+flask-cors
+
+# Voice interaction
+pyttsx3
+SpeechRecognition
+pyobjc  # macOS text-to-speech support
+
+# AI / LLM
+anthropic  # Claude API
+
+# Database
+# sqlite3 is included in Python standard library

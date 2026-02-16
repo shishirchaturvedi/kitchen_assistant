@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Assistant</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="recognition-view">
+    <div class="container">
+        <header class="app-header">
+            <h1>👋 Kitchen Assistant</h1>
+            <p class="subtitle">Stand in front of the camera to see your tasks</p>
+        </header>
+
+        <div class="camera-container">
+            <img id="camera-feed" src="/video_feed" alt="Camera Feed">
+            <div id="recognition-overlay" class="recognition-overlay hidden">
+                <div class="welcome-message">
+                    <h2 id="welcome-text">Welcome back!</h2>
+                    <p id="redirect-message">Loading your dashboard...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-indicator">
+                <span id="connection-status" class="status-dot connected"></span>
+                <span id="status-text">Connected</span>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <a href="/admin" class="link-button">Admin Panel</a>
+            <a href="/leaderboard" class="link-button">Leaderboard</a>
+        </footer>
+    </div>
+
+    <script src="/static/js/recognition.js"></script>
+</body>
+</html>

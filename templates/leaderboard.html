@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - Kitchen Assistant</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="leaderboard-view">
+    <div class="container">
+        <header class="leaderboard-header">
+            <h1>Family Leaderboard</h1>
+            <button onclick="returnToCamera()" class="btn-secondary">Back to Camera</button>
+        </header>
+
+        <div class="period-selector">
+            <button class="period-btn active" onclick="changePeriod('week')">This Week</button>
+            <button class="period-btn" onclick="changePeriod('month')">This Month</button>
+            <button class="period-btn" onclick="changePeriod('all_time')">All Time</button>
+        </div>
+
+        <div class="leaderboard-content">
+            <div id="leaderboard-list" class="leaderboard-list">
+                <p class="loading">Loading leaderboard...</p>
+            </div>
+        </div>
+
+        <div class="leaderboard-footer">
+            <p>Keep up the great work! Complete more tasks to climb the rankings.</p>
+            <a href="/admin" class="link-button">Admin Panel</a>
+        </div>
+    </div>
+
+    <script src="/static/js/leaderboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+data/*.db
+
+# Logs
+*.log
+nohup.out
+app.log
+
+# Face recognition data
+data/faces.pkl
+data/events.log
+
+# Environment variables - NEVER commit API keys!
+.env
+.env.local
+start_app.sh
+
+# Temporary files
+*.tmp
+*.bak
